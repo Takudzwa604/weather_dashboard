@@ -17,6 +17,23 @@ behind nginx with Let's Encrypt (Certbot) TLS.
   4. Top 5 days: hottest, coldest, windiest and wettest
   5. Monthly extremes: high, low, peak gust and rain per month and station
 
+## Screenshots
+
+**Current conditions and temperature** (last day)
+![Current conditions and temperature](docs/screenshots/1-current-and-temperature.png)
+
+**Wind speed and wind direction**
+![Wind speed and wind rose](docs/screenshots/2-wind-speed-and-direction.png)
+
+**Light and rain**
+![Light and rain](docs/screenshots/3-light-and-rain.png)
+
+**Extremes report: temperature, wind and rain records** (all time)
+![Extremes records](docs/screenshots/4-extremes-records.png)
+
+**Extremes report: top 5 days and monthly extremes**
+![Top 5 days and monthly extremes](docs/screenshots/5-top-days-and-monthly.png)
+
 ## Architecture
 
 ```
