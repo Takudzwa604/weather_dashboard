@@ -1,0 +1,47 @@
+# Three-container stack:
+#   data  - files tier: syncs the raw NDJSON logs to the `wxdata` volume
+#   app   - Flask + DuckDB (reads `wxdata`, keeps its derived DB in `appdb`)
+#   nginx - TLS termination (Certbot) and reverse proxy
+services:
+  data:
+    build: ./sync
+    restart: unless-stopped
+    volumes:
+      - wxdata:/data
+    mem_limit: 64m
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: [data]
+    volumes:
+      - wxdata:/data:ro
+      - appdb:/db
+    environment:
+      WX_DB_MEMORY: ${WX_DB_MEMORY:-400MB}
+    expose: ["8000"]
+    mem_limit: 700m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 600s
+
+  nginx:
+    build: ./nginx
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+      EMAIL: ${EMAIL:-}
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+    mem_limit: 128m
+
+volumes:
+  wxdata:
+  appdb:
+  letsencrypt:

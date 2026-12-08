@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Station Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Weather Station Dashboard</h1>
+    <p class="sub">Two stations, minute-by-minute · times are station-local (ET)</p>
+  </div>
+  <div class="live" id="live"><span class="dot"></span><span id="live-text">Loading…</span></div>
+</header>
+
+<section class="now" id="now" aria-label="Current conditions"></section>
+
+<nav class="tabs-row">
+  <h2>Weather</h2>
+  <div class="seg" role="tablist" id="range-tabs">
+    {% for r in ranges %}<button role="tab" data-range="{{ r }}"{% if loop.first %} aria-selected="true"{% endif %}>Last {{ r }}</button>{% endfor %}
+  </div>
+</nav>
+
+<main class="charts">
+  <article class="card"><h3>Temperature <small>°F · average with min–max band</small></h3><div class="plot" id="c-temp"></div></article>
+  <article class="card"><h3>Wind speed <small>mph · average and peak gust</small></h3><div class="plot" id="c-wind"></div></article>
+  <article class="card"><h3>Wind direction <small>wind rose · % of minutes by direction and speed</small></h3><div class="plot tall" id="c-dir"></div></article>
+  <article class="card"><h3>Light <small>lux · average</small></h3><div class="plot" id="c-lux"></div></article>
+  <article class="card"><h3>Rain <small>inches per interval</small></h3><div class="plot" id="c-rain"></div></article>
+</main>
+
+<nav class="tabs-row">
+  <h2>Extremes</h2>
+  <div class="seg" role="tablist" id="scope-tabs">
+    {% for s in scopes %}<button role="tab" data-scope="{{ s }}"{% if s == 'all' %} aria-selected="true"{% endif %}>{{ 'All time' if s == 'all' else 'Last ' ~ s }}</button>{% endfor %}
+  </div>
+</nav>
+<p class="note" id="coverage"></p>
+<section class="extremes" id="records"></section>
+<section class="extremes two">
+  <article class="card"><h3>Top 5 days</h3><div id="top" class="top5"></div></article>
+  <article class="card"><h3>Monthly extremes</h3><div class="scroll"><table id="monthly"></table></div></article>
+</section>
+
+<footer>Data: tylerconlon.com/wx · pipeline: byte-range sync (one request per station per minute) → DuckDB → Flask → Plotly.js</footer>
+</body>
+</html>
