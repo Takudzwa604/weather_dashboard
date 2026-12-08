@@ -1,5 +1,7 @@
 # Weather Station Dashboard
 
+**Live site:** https://manyikt.clarksonmsda.org
+
 Live dashboard for two weather stations (`wx_east_st`, `wx_waverly`).
 Flask + DuckDB backend, Plotly.js frontend, three-container Docker stack
 behind nginx with Let's Encrypt (Certbot) TLS.
