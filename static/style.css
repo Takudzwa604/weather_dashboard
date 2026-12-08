@@ -68,6 +68,8 @@ h3 small { font-weight: 400; color: var(--text-2); margin-left: 6px; }
 
 .extremes { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .extremes.two { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); }
+.card.wide { grid-column: 1 / -1; }   /* full-width report cards */
+#monthly td, #monthly th { white-space: nowrap; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { font-weight: 600; color: var(--text-2); font-size: 12px; }
@@ -76,7 +78,8 @@ td .v { font-weight: 600; }
 td .at { display: block; color: var(--text-2); font-size: 12px; }
 td.na { color: var(--text-2); }
 .scroll { max-height: 420px; overflow: auto; }
-.top5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 20px; }
+.top5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px 24px; }
 .top5 h4 { margin: 0 0 4px; font-size: 13px; }
-.top5 td { padding: 4px 6px; }
+.top5 td { padding: 4px 6px; white-space: nowrap; }   /* keep "East St", dates and "106.5 °F" on one line */
+.top5 td:first-child { width: 1.6em; color: var(--text-2); }
 footer { margin-top: 28px; font-size: 12px; }

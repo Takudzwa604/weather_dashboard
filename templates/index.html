@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weather Station Dashboard</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=4) }}">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8" defer></script>
-  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='app.js', v=4) }}" defer></script>
 </head>
 <body>
 <header class="top">
@@ -43,8 +43,8 @@
 <p class="note" id="coverage"></p>
 <section class="extremes" id="records"></section>
 <section class="extremes two">
-  <article class="card"><h3>Top 5 days</h3><div id="top" class="top5"></div></article>
-  <article class="card"><h3>Monthly extremes</h3><div class="scroll"><table id="monthly"></table></div></article>
+  <article class="card wide"><h3>Top 5 days</h3><div id="top" class="top5"></div></article>
+  <article class="card wide"><h3>Monthly extremes</h3><div class="scroll"><table id="monthly"></table></div></article>
 </section>
 
 <footer>Data: tylerconlon.com/wx · pipeline: byte-range sync (one request per station per minute) → DuckDB → Flask → Plotly.js</footer>
